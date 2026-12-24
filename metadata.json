@@ -1,0 +1,6 @@
+{
+  "name": "Selah — Interactive Bible Studio",
+  "description": "A next-generation interactive Bible application foundation uniting serene Scripture reading, historical exploration, age-adaptive storytelling, and original-language interlinear study.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

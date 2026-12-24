@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-card);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --color-line: var(--border-hairline);
+
+  /* Text / icon accents (calibrated for contrast on canvas & surface) */
+  --color-lapis: var(--accent-lapis);
+  --color-aegean: var(--accent-aegean);
+  --color-amber-gold: var(--accent-amber);
+  --color-botanical: var(--accent-botanical);
+  --color-scholar: var(--accent-scholar);
+  --color-sage: var(--accent-sage);
+
+  /* Solid button fills paired with guaranteed WCAG AA foreground text */
+  --color-lapis-fill: var(--accent-lapis-fill);
+  --color-aegean-fill: var(--accent-aegean-fill);
+  --color-scholar-fill: var(--accent-scholar-fill);
+  --color-sage-fill: var(--accent-sage-fill);
+  --color-on-accent: var(--accent-on-fill);
+}
+
+:root {
+  --surface-canvas: #f7f8fa;
+  --surface-card: #ffffff;
+  --surface-muted: #eff2f6;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-hairline: #e2e8f0;
+
+  --accent-lapis: #1e3a8a;
+  --accent-aegean: #0f766e;
+  --accent-amber: #b45309;
+  --accent-botanical: #166534;
+  --accent-scholar: #312e81;
+  --accent-sage: #3f6212;
+
+  --accent-lapis-fill: #1e3a8a;
+  --accent-aegean-fill: #0f766e;
+  --accent-scholar-fill: #312e81;
+  --accent-sage-fill: #3f6212;
+  --accent-on-fill: #ffffff;
+}
+
+.dark {
+  --surface-canvas: #0b1120;
+  --surface-card: #111827;
+  --surface-muted: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-hairline: #1f2937;
+
+  --accent-lapis: #60a5fa;
+  --accent-aegean: #2dd4bf;
+  --accent-amber: #fbbf24;
+  --accent-botanical: #4ade80;
+  --accent-scholar: #a5b4fc;
+  --accent-sage: #a3e635;
+
+  /* Keep vibrant fills paired with deep slate text for > 6:1 WCAG AA contrast */
+  --accent-lapis-fill: #60a5fa;
+  --accent-aegean-fill: #2dd4bf;
+  --accent-scholar-fill: #a5b4fc;
+  --accent-sage-fill: #a3e635;
+  --accent-on-fill: #0b1120;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: var(--accent-lapis);
+  }
+}
+
+/* Warm archival paper surface option strictly for distraction-free reading */
+.reader-paper-sepia {
+  background-color: #f6f1e7;
+  color: #261f18;
+  border-color: #e3d9c6;
+}
+
+/* Dedicated scholarly script fonts for Hebrew pointing (niqqud) & polytonic Greek diacritics */
+.script-hebrew {
+  font-family: "Noto Serif Hebrew", "Ezra SIL", "SBL Hebrew", "Times New Roman", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-feature-settings: "mark" 1, "mkmk" 1;
+  line-height: 1.75;
+}
+
+.script-greek {
+  font-family: "Gentium Plus", "SBL Greek", "Noto Serif", "Palatino Linotype", Georgia, serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+  line-height: 1.55;
+}
+
+/* Hardware-accelerated 3D book perspective container */
+.book-stage {
+  perspective: 1100px;
+}
+
+.book-volume {
+  transform-style: preserve-3d;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .book-volume:hover {
+    transform: rotateY(-13deg) rotateX(4deg) translateY(-4px);
+  }
+}
+
+.book-volume[data-tilted="true"] {
+  transform: rotateY(-11deg) rotateX(3deg) translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .book-volume,
+  .book-volume:hover,
+  .book-volume[data-tilted="true"] {
+    transition: none;
+    transform: none;
+    will-change: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
